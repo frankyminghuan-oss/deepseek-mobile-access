@@ -1,0 +1,20 @@
+# 凭证与本地状态，永远不要提交
+*.pem
+*.json
+.cloudflared/
+cert.pem
+config.yml
+*.bak
+*.bak-*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 日志与临时文件
+*.log
+*.tmp
+node_modules/
