@@ -29,11 +29,15 @@
 
 ```
 .
-├── README.md            ← 本文
+├── README.md                 ← 本文
 ├── assets/
-│   └── preview.png      ← 入口页示意（不含任何真实信息）
-└── examples/
-    └── index.html       ← 入口页完整示例，改掉域名即可用
+│   └── preview.png           ← 入口页示意（不含任何真实信息）
+├── docs/
+│   └── troubleshooting.md    ← 故障排查索引：按报错原文搜
+├── examples/
+│   └── index.html            ← 入口页完整示例，改掉域名即可用
+└── scripts/
+    └── setup-tunnel.ps1      ← 一键建隧道 + 绑域名 + 开机自启
 ```
 
 ---
@@ -227,6 +231,13 @@ cloudflared tunnel route dns dsh dsh.example.com
 # 输出：Added CNAME dsh.example.com which will route to this tunnel
 ```
 
+> 嫌一步步敲麻烦？[`scripts/setup-tunnel.ps1`](scripts/setup-tunnel.ps1) 会把 **5.4–5.6 全做完**（建隧道 → 写配置 → 绑 DNS → 装自启 → 自检），支持 `-DryRun` 先看计划：
+>
+> ```powershell
+> .\scripts\setup-tunnel.ps1 -Hostname dsh.example.com -LocalPort 8790 -DryRun
+> .\scripts\setup-tunnel.ps1 -Hostname dsh.example.com -LocalPort 8790
+> ```
+
 **注意"一机一域一隧道"**：一个隧道挂多台机器，Cloudflare 会做**负载均衡**——手机会随机连到不同机器。要"选机器"，必须一台机器一个隧道 + 一个域名。详见第六章。
 
 ### 5.5 写配置文件
@@ -405,6 +416,8 @@ async function probe(host) {
 
 ## 八、踩坑清单（照这篇做能少走一周弯路）
 
+> 遇到具体报错请先查 **[`docs/troubleshooting.md`](docs/troubleshooting.md)**——它按"你看到的原文"组织，`Ctrl+F` 搜报错就能定位到原因和解法。下表是浓缩版。
+
 | # | 现象 | 真实原因 | 解法 |
 |---|---|---|---|
 | 1 | 手机报 **Error 1033 · Cloudflare Tunnel error** | 用的是 `trycloudflare` **临时隧道**：域名每次重启随机生成、无 SLA、会被限流 | 换命名隧道 + 自有域名 |
@@ -499,6 +512,8 @@ Cloudflare 边缘在国内的可达性**不稳定但通常可用**：实测会�
 
 这份文档来自一次真实的踩坑记录（从「手机报 1033」到「手机上一点直达」）。以下几个方向欢迎一起完善：
 
+- [x] ~~Windows 一键接入脚本~~ → [`scripts/setup-tunnel.ps1`](scripts/setup-tunnel.ps1)
+- [x] ~~按报错原文的排查索引~~ → [`docs/troubleshooting.md`](docs/troubleshooting.md)
 - [ ] macOS / Linux 客户端的完整验证截图
 - [ ] 用 Terraform / Cloudflare API 一键创建隧道与 DNS
 - [ ] 入口页的 PWA 版本（离线壳 + 自定义图标）
